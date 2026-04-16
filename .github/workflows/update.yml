@@ -1,0 +1,20 @@
+name: CI
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+jobs:
+  push-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: patch-1
+      - name: Push empty commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: empty commit"
+          git push origin patch-1
